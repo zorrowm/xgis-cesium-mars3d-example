@@ -16,6 +16,12 @@
 
 示例代码来源：http://mars3d.cn/editor-vue.html?key=ex_7_0_0&id=control/inside/contextmenu
 
+### 瓦片图层示例
+
+项目通过 pnpm 链接到同级仓库的 `../xgis-cesium-mars3d/publish`。运行 `pnpm install` 和 `pnpm dev`，用地图右下角的 **PMTiles 矢量**、**Style v8 矢量** 和 **PMTiles 栅格** 按钮加载图层。再次点击对应按钮即可卸载。
+
+`pnpm dev` 和 `pnpm preview` 会代理 Protomaps 的 Range 请求。部署 `dist` 时，将同源路径 `/pmtiles-protomaps/v4.pmtiles` 转发至 `https://latest.protomaps.com/v4.pmtiles`，并保留请求的 `Range` 头和上游的 `206 Partial Content` 响应。
+
 
 ## 基于Cesium+Typescript+VUE的三维开发框架
 

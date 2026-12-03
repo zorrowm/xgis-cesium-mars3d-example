@@ -2,17 +2,20 @@
   <div class="map-overlay">
     <DemoPanels :get-map="getMap" :tools="tools" @context-menu="mode => emit('context-menu', mode)" @back="toolbar?.close()" />
     <MapToolbar ref="toolbar" :get-map="getMap" :tools="tools" :external-layers="externalLayers" />
+    <TileLayerDemos :viewer="viewer" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
 import * as mars3d from 'mars3d'
+import type { XViewer } from 'xgis-cesium-mars3d'
 import { createMapTools, type LayerEntry } from '../map/tools'
 import DemoPanels from './DemoPanels.vue'
 import MapToolbar from './MapToolbar.vue'
+import TileLayerDemos from './tile-layers/TileLayerDemos.vue'
 
-const props = defineProps<{ getMap: () => mars3d.Map; externalLayers: () => LayerEntry[] }>()
+const props = defineProps<{ getMap: () => mars3d.Map; viewer: XViewer; externalLayers: () => LayerEntry[] }>()
 const emit = defineEmits<{ 'context-menu': [mode: 'default' | 'demo' | 'none'] }>()
 const tools = createMapTools(props.getMap())
 const toolbar = ref<InstanceType<typeof MapToolbar>>()

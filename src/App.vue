@@ -1,13 +1,13 @@
 <template>
   <div class="map-shell">
     <div id="mars3dContainer" class="mars3d-container"></div>
-    <MapWorkspace v-if="ready" :get-map="getMap" :external-layers="getExternalLayers" @context-menu="changeContextMenu" />
+    <MapWorkspace v-if="ready && demoViewer" :get-map="getMap" :viewer="demoViewer" :external-layers="getExternalLayers" @context-menu="changeContextMenu" />
     <div v-if="initializationError" class="error-banner" role="alert">{{ initializationError }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import * as mars3d from "mars3d"
 // import * as Cesium  from "cesium";
 import * as Cesium   from "mars3d-cesium";
@@ -22,6 +22,7 @@ import type { LayerEntry } from './map/tools';
 // 定义全局地图变量
 let map: mars3d.Map;
 const ready = ref(false);
+const demoViewer = shallowRef<XViewer>();
 const initializationError = ref('');
 const getMap = () => map;
 let externalLayers: Array<LabelGeojsonLayer | LabelMassiveLayer> = [];
@@ -496,6 +497,7 @@ onMounted(() => {
     })
     map.graphicLayer.addGraphic(graphic)
     bindMapDefault();
+    demoViewer.value = xviewer;
     ready.value = true;
 
   }

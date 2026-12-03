@@ -11,22 +11,22 @@
   },
   "dependencies": {
     "@quasar/extras": "2.1.0",
-    "@turf/turf": "7.2.0",
+    "@turf/turf": "7.5.1",
     "echarts": "6.1.0",
     "kdbush": "^4.1.0",
-    "mars3d": "^3.11.8",
-    "mars3d-cesium": "^1.145.0",
-    "quasar": "2.35.2",
-    "quasar-mars-ui": "^0.0.4",
-    "vue": "^3.5.44",
-    "xgis-cesium-mars3d": "^0.0.5"
+    "mars3d": "^3.12.2",
+    "mars3d-cesium": "^1.147.0",
+    "quasar": "2.36.0",
+    "quasar-mars-ui": "^0.0.5",
+    "vue": "^3.5.47",
+    "xgis-cesium-mars3d": "link:../xgis-cesium-mars3d/publish"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vue/tsconfig": "^0.9.1",
     "typescript": "^6.x",
-    "vite": "^8.3.5",
-    "vite-plugin-mars3d": "^4.3.0",
-    "vue-tsc": "^3.3.13"
+    "vite": "^8.4.1",
+    "vite-plugin-mars3d": "^4.3.1",
+    "vue-tsc": "^3.3.14"
   }
 }
