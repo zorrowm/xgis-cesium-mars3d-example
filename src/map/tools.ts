@@ -151,9 +151,9 @@ export function createMapTools(map: mars3d.Map) {
       const other = new mars3d.Map(element.id, {
         scene: { center: map.getCameraView() },
         basemaps: basemaps.map((base, i) => ({ ...base, show: i === index })),
-        terrain: { url: 'https://data.mars3d.cn/terrain', show: map.hasTerrain },
         control: { baseLayerPicker: true, homeButton: false, sceneModePicker: false, infoBox: false },
       })
+      other.terrainProvider = map.terrainProvider
       compareMaps.push(other)
     }
     const allMaps = [map, ...compareMaps]

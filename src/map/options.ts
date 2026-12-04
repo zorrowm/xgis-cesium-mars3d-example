@@ -21,6 +21,5 @@ export const mapOptions = {
     zoom: { insertIndex: 1 },
     compass: { style: { bottom: 'toolbar', left: '5px' } },
   },
-  terrain: { url: 'https://data.mars3d.cn/terrain', show: false },
   basemaps,
 }

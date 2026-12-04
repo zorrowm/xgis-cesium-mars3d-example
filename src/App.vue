@@ -11,7 +11,7 @@ import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import * as mars3d from "mars3d"
 // import * as Cesium  from "cesium";
 import * as Cesium   from "mars3d-cesium";
-import { XViewer, LabelGeojsonLayer,LabelMassiveLayer } from 'xgis-cesium-mars3d';
+import { XViewer, LabelGeojsonLayer,LabelMassiveLayer, MapterhornTerrainProvider } from 'xgis-cesium-mars3d';
 import "mars3d/mars3d.css";
 import 'xgis-cesium-mars3d/dist/index.css'
 import { getDefaultContextMenu } from './getDefaultContextMenu.js';
@@ -320,6 +320,10 @@ onMounted(() => {
     const viewer:any= xviewer as mars3d.Cesium.Viewer;
     // debugger;
     map =new mars3d.Map(viewer, mapOptions);
+    map.terrainProvider = new MapterhornTerrainProvider({
+      url: 'http://127.0.0.1:10008/tiles/elevation-raster-china-10/{z}/{x}/{y}.webp',
+      maxLevel: 10,
+    })
     map.addControl(new mars3d.control.LocationBar({ template: locationTemplate }));
     //默认单张图片，作为底图
     // 底图统一交给 Mars3D 管理，避免 XViewer 的影像遮盖切换和对比结果。
