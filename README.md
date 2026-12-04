@@ -22,6 +22,8 @@
 
 `pnpm dev` 和 `pnpm preview` 会代理 Protomaps 的 Range 请求。部署 `dist` 时，将同源路径 `/pmtiles-protomaps/v4.pmtiles` 转发至 `https://latest.protomaps.com/v4.pmtiles`，并保留请求的 `Range` 头和上游的 `206 Partial Content` 响应。
 
+**地表覆盖** 按钮加载本地 VersaTiles 服务的 `landcover-vector` 图层，再次点击卸载。请求模板为 `http://127.0.0.1:10008/tiles/landcover-vector/{z}/{x}/{y}`（不带扩展名），例如 `http://127.0.0.1:10008/tiles/landcover-vector/0/0/0`。样式使用 `landcover` 子图层的 `kind` 字段分类着色，数据最高 10 级，更高层级沿用第 10 级数据。启动服务：`versatiles serve -p 10008 elevation-raster-china-10.pmtiles landcover-vector.versatiles`。
+
 
 ## 基于Cesium+Typescript+VUE的三维开发框架
 

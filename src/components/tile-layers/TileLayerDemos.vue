@@ -5,6 +5,7 @@ import type { XViewer } from 'xgis-cesium-mars3d'
 import PmtilesVectorLayerWidget from './PmtilesVectorLayerWidget.vue'
 import VectorTileStyleLayerWidget from './VectorTileStyleLayerWidget.vue'
 import PmtilesRasterLayerWidget from './PmtilesRasterLayerWidget.vue'
+import LandcoverLayerWidget from './LandcoverLayerWidget.vue'
 
 defineProps<{ viewer: XViewer }>()
 
@@ -12,8 +13,9 @@ const demos = [
   { id: 'vector', label: 'PMTiles 矢量', widget: PmtilesVectorLayerWidget },
   { id: 'style', label: 'Style v8 矢量', widget: VectorTileStyleLayerWidget },
   { id: 'raster', label: 'PMTiles 栅格', widget: PmtilesRasterLayerWidget },
+  { id: 'landcover', label: '地表覆盖', widget: LandcoverLayerWidget },
 ] as const
-const enabled = ref({ vector: false, style: false, raster: false })
+const enabled = ref({ vector: false, style: false, raster: false, landcover: false })
 </script>
 
 <template>
