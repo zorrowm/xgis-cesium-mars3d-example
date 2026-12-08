@@ -6,6 +6,7 @@ import PmtilesVectorLayerWidget from './PmtilesVectorLayerWidget.vue'
 import VectorTileStyleLayerWidget from './VectorTileStyleLayerWidget.vue'
 import PmtilesRasterLayerWidget from './PmtilesRasterLayerWidget.vue'
 import LandcoverLayerWidget from './LandcoverLayerWidget.vue'
+import LocalPmtilesLayerWidget from './LocalPmtilesLayerWidget.vue'
 
 defineProps<{ viewer: XViewer }>()
 
@@ -14,8 +15,9 @@ const demos = [
   { id: 'style', label: 'Style v8 矢量', widget: VectorTileStyleLayerWidget },
   { id: 'raster', label: 'PMTiles 栅格', widget: PmtilesRasterLayerWidget },
   { id: 'landcover', label: '地表覆盖', widget: LandcoverLayerWidget },
+  { id: 'local', label: '本地 PMTiles · Brotli', widget: LocalPmtilesLayerWidget },
 ] as const
-const enabled = ref({ vector: false, style: false, raster: false, landcover: false })
+const enabled = ref({ vector: false, style: false, raster: false, landcover: false, local: false })
 </script>
 
 <template>

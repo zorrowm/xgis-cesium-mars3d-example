@@ -24,6 +24,22 @@
 
 **地表覆盖** 按钮加载本地 VersaTiles 服务的 `landcover-vector` 图层，再次点击卸载。请求模板为 `http://127.0.0.1:10008/tiles/landcover-vector/{z}/{x}/{y}`（不带扩展名），例如 `http://127.0.0.1:10008/tiles/landcover-vector/0/0/0`。样式使用 `landcover` 子图层的 `kind` 字段分类着色，数据最高 10 级，更高层级沿用第 10 级数据。启动服务：`versatiles serve -p 10008 elevation-raster-china-10.pmtiles landcover-vector.versatiles`。
 
+#### 本地 PMTiles 与 Brotli 解压
+
+点击右下角 **本地 PMTiles · Brotli**，自动加载测试档案 `D:\工作空间\2026项目\长光项目\长光数据\osm-vector-china-12.pmtiles`。面板提供重新加载、选择本地文件、数据范围和北京街道视图，再次点击示例按钮卸载图层。
+
+- `pnpm dev` 和 `pnpm preview` 通过 `/local-pmtiles/osm-vector-china-12.pmtiles` 按 Range 读取该档案，不复制到 `public` 或打包进 `dist`。可在 `.env.local` 中设置 `PMTILES_FILE=D:/数据/其他.pmtiles` 并重启服务，更换测试档案。
+- **选择本地文件** 直接使用浏览器 `File.slice()` 按需读取，无需上传；部署静态 `dist` 后也可使用此入口。静态部署若要使用“加载测试数据”，需另行配置相同 URL 的 Range 文件服务。
+- 数据为 PMTiles v3、MVT、Shortbread 1.1 图层结构，0–12 级，目录和元数据使用 Gzip，瓦片使用 Brotli。示例样式包含海洋、陆地、水面、水系、道路、建筑和边界，不依赖在线字体或精灵。其他图层结构的档案需要调整 `src/map/shortbreadStyle.ts`。
+- `src/map/pmtilesArchive.ts` 给 PMTiles 档案及目录缓存配置同一解压器，保留默认 Gzip / 无压缩支持；首次遇到 Brotli 时懒加载 `brotli-dec-wasm`。WASM 内联到本地模块，不需要 CDN 或后端解压服务。将配置好的档案实例传给 `addPmtilesVectorLayer`，避免 SDK 重新创建默认解压器。
+
+`pnpm test` 覆盖本地文件混合压缩、Brotli 目录/元数据、解压缓冲区独立性以及 HTTP Range 读取。使用真实数据复测（PowerShell）：
+
+```powershell
+$env:PMTILES_TEST_FILE = 'D:\工作空间\2026项目\长光项目\长光数据\osm-vector-china-12.pmtiles'
+pnpm test
+```
+
 
 ## 基于Cesium+Typescript+VUE的三维开发框架
 
