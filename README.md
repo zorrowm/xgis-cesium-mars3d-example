@@ -41,10 +41,6 @@ pnpm test
 ```
 
 
-## 基于Cesium+Typescript+VUE的三维开发框架
-
-
-- v0.0.1  (内测版)对接基于mars3d-cesium发布版1.125.0（只外部依赖，不导出Cesium全局对象），对应xgis-cesium 0.2.8版本.
 
 
 ## 核心功能
@@ -66,35 +62,22 @@ pnpm test
 
 ------
 
-![三维图层管理](https://zorrowm.github.io/npm/layermanage.png)
+![PMTiles示例](https://zorrowm.github.io/npm/xgis-cesium-052.png)
 
+![PMTilesV8 OSM](https://zorrowm.github.io/npm/VectorTileStyleLayerWidget.png)
 
+![PMTiles矢量瓦片](https://zorrowm.github.io/npm/PmtilesVectorLayerWidget.png)
+
+![PMTiles栅格瓦片](https://zorrowm.github.io/npm/PmtilesRasterLayerWidget.png)
 
 ![三维标绘](https://zorrowm.github.io/npm/plot3d.png)
 
-![可视域分析](https://zorrowm.github.io/npm/Analysis1.png)
 
-![模型剖分裁切](https://zorrowm.github.io/npm/Analysis2.png)
-
-
-![坡度坡向计算](https://zorrowm.github.io/npm/Analysis3.png)
-
-![模型压平-大雁塔](https://zorrowm.github.io/npm/dayanta_flat.png)
-
-![地形压平](https://zorrowm.github.io/npm/terrain_flat.png)
-
-![模型积雪效果](https://zorrowm.github.io/npm/snowCover.png)
 
 ![三维注记](https://zorrowm.github.io/npm/vector_annotation.png)
 
 
 ------
-
-## 开发文档
-
-API开发文档v0.1.9：https://zorrowm.github.io/api-doc/xgis-cesium-v0.1.9/index.html
-
-开发示例地址：https://3d.gis.digsur.com/#/product/index
 
 ## 安装
 
